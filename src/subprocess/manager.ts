@@ -53,6 +53,8 @@ export interface CodexSubprocessOptions {
   initTimeoutMs?: number;
   /** Timeout in ms for turn/start acknowledgement */
   turnStartTimeoutMs?: number;
+  /** Per-turn reasoning effort override */
+  reasoningEffort?: string;
   /** System / developer instructions */
   instructions?: string;
   /** Additional config overrides passed as `-c key=value` */
@@ -341,6 +343,7 @@ export class CodexSubprocess {
         threadId,
         input,
         model: options.model,
+        effort: options.reasoningEffort,
       }, options.turnStartTimeoutMs || CONFIG.turnStartTimeoutMs);
       trace("subprocess.turn_start.result", { instanceId: this.instanceId, threadId, turnStartResult });
     } catch (err) {

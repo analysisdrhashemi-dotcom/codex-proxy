@@ -29,6 +29,7 @@ export interface ChatCompletionRequest {
   model?: string;
   messages: ChatMessage[];
   stream?: boolean;
+  reasoning_effort?: string;
   temperature?: number;
   max_tokens?: number;
   max_completion_tokens?: number;
